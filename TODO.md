@@ -32,10 +32,10 @@
   - [x] Flip interaction (click-to-flip)  
     ✅ *Acceptance Criteria:* Card responds to click or tap and visually flips to show other side.
 
-- [ ] Display "✅ Right" and "❌ Wrong" buttons after flipping  
+- [x] Display "✅ Right" and "❌ Wrong" buttons after flipping  
   ✅ *Acceptance Criteria:* Buttons appear only after flipping and let the user mark the answer as correct or incorrect. After clicking a button, the next card is displayed.
 
-- [ ] Track incorrect answers in React state  
+- [x] Track incorrect answers in React state  
   ✅ *Acceptance Criteria:* Cards marked as "Wrong" are stored in component-level or app-level state for later use.
 
 - [ ] Allow user to move through all cards in the selected category  
