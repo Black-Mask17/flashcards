@@ -1,7 +1,14 @@
 import { useState, useMemo } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { flashcards, Flashcard as FlashcardType } from '../data/flashcards'
+import { isValidCategory } from '../constants/categories'
+import { getFlashcardsByCategory } from '../utils/flashcards'
+import { CATEGORY_LABELS } from '../constants/categories'
+import { ROUTES } from '../constants/routes'
 import Flashcard from '../components/Flashcard'
+import StudyProgress from '../components/StudyProgress'
+import StudyCompletion from '../components/StudyCompletion'
+import ErrorPage from '../components/ErrorPage'
 import './StudyPage.css'
 
 function StudyPage() {
@@ -11,74 +18,55 @@ function StudyPage() {
   const [incorrectCards, setIncorrectCards] = useState<FlashcardType[]>([])
 
   const categoryCards = useMemo(() => {
-    if (!category) return []
-    return flashcards.filter(
-      (card) => card.category === category
-    )
+    if (!isValidCategory(category)) return []
+    return getFlashcardsByCategory(flashcards, category)
   }, [category])
 
   const currentCard = categoryCards[currentIndex]
+  const isComplete = !currentCard && categoryCards.length > 0
 
   const handleAnswer = (isCorrect: boolean) => {
     if (!isCorrect && currentCard) {
       setIncorrectCards((prev) => [...prev, currentCard])
     }
-
-    // Advance to next card (or past last card to show completion screen)
     setCurrentIndex((prev) => prev + 1)
   }
 
-  const categoryLabels: Record<string, string> = {
-    animals: 'Animals',
-    food: 'Food',
-    verbs: 'Verbs'
-  }
-
-  if (!category || categoryCards.length === 0) {
+  // Error state: invalid or empty category
+  if (!isValidCategory(category) || categoryCards.length === 0) {
     return (
-      <div className="study-page">
-        <h1>Category not found</h1>
-        <Link to="/study" className="back-button">
-          ← Back to Categories
-        </Link>
-      </div>
+      <ErrorPage
+        title="Category not found"
+        message="The selected category does not exist or has no cards."
+        backRoute={ROUTES.STUDY}
+        backLabel="← Back to Categories"
+      />
     )
   }
 
-  if (!currentCard) {
+  // Completion state
+  if (isComplete) {
     return (
-      <div className="study-page">
-        <div className="study-complete">
-          <h1>Study Complete! 🎉</h1>
-          <p>You've reviewed all {categoryCards.length} cards in {categoryLabels[category]}.</p>
-          {incorrectCards.length > 0 && (
-            <div className="incorrect-summary">
-              <p>You got {incorrectCards.length} card(s) wrong.</p>
-            </div>
-          )}
-          <div className="study-actions">
-            <Link to="/study" className="action-button">
-              Choose Another Category
-            </Link>
-            <Link to="/" className="action-button">
-              Back to Home
-            </Link>
-          </div>
-        </div>
-      </div>
+      <StudyCompletion
+        category={category}
+        totalCards={categoryCards.length}
+        incorrectCount={incorrectCards.length}
+      />
     )
   }
+
+  // Active study state
+  const categoryLabel = CATEGORY_LABELS[category]
 
   return (
     <div className="study-page">
-      <div className="study-header">
-        <h1>{categoryLabels[category]}</h1>
-        <p className="progress">
-          Card {currentIndex + 1} of {categoryCards.length}
-        </p>
-      </div>
+      <StudyProgress
+        currentIndex={currentIndex}
+        totalCards={categoryCards.length}
+        categoryLabel={categoryLabel}
+      />
       <Flashcard key={currentIndex} card={currentCard} onAnswer={handleAnswer} />
-      <Link to="/study" className="back-button">
+      <Link to={ROUTES.STUDY} className="back-button">
         ← Back to Categories
       </Link>
     </div>

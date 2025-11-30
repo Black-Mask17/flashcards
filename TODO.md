@@ -17,7 +17,7 @@
   - [x] Quiz Mode  
     ✅ *Acceptance Criteria:* Button/link navigates to quiz category selection.
   - [x] Stats Page  
-    ✅ *Acceptance Criteria:* Button/link navigates to the statistics page.
+    ✅ *Acceptance Criteria:* Button/link navigates to the statistics page.+
 
 ## 🟢 Phase 2: Flashcard Study Mode (Basic)
 

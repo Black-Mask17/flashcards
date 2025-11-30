@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { ROUTES } from './constants/routes'
 import HomePage from './pages/HomePage'
 import CategorySelectionPage from './pages/CategorySelectionPage'
 import StudyPage from './pages/StudyPage'
@@ -8,11 +9,11 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/study" element={<CategorySelectionPage mode="study" />} />
-        <Route path="/study/:category" element={<StudyPage />} />
-        <Route path="/quiz" element={<CategorySelectionPage mode="quiz" />} />
-        <Route path="/stats" element={<StatsPage />} />
+        <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.STUDY} element={<CategorySelectionPage mode="study" />} />
+        <Route path={`${ROUTES.STUDY}/:category`} element={<StudyPage />} />
+        <Route path={ROUTES.QUIZ} element={<CategorySelectionPage mode="quiz" />} />
+        <Route path={ROUTES.STATS} element={<StatsPage />} />
       </Routes>
     </Router>
   )

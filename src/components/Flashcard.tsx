@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Flashcard as FlashcardType } from '../data/flashcards'
 import './Flashcard.css'
 
@@ -10,26 +10,32 @@ interface FlashcardProps {
 function Flashcard({ card, onAnswer }: FlashcardProps) {
   const [isFlipped, setIsFlipped] = useState(false)
 
-  // Reset flip state when card changes
+  // Reset flip state when card changes (using card.spanish as stable identifier)
   useEffect(() => {
     setIsFlipped(false)
-  }, [card])
+  }, [card.spanish])
 
-  const handleFlip = () => {
+  const handleFlip = useCallback(() => {
     if (!isFlipped) {
       setIsFlipped(true)
     }
-  }
+  }, [isFlipped])
 
-  const handleAnswer = (isCorrect: boolean) => {
-    onAnswer(isCorrect)
-  }
+  const handleCorrectAnswer = useCallback(() => {
+    onAnswer(true)
+  }, [onAnswer])
+
+  const handleIncorrectAnswer = useCallback(() => {
+    onAnswer(false)
+  }, [onAnswer])
 
   return (
     <div className="flashcard-container">
-      <div
+      <button
         className={`flashcard ${isFlipped ? 'flipped' : ''}`}
         onClick={handleFlip}
+        aria-label={isFlipped ? 'Flashcard showing English translation' : 'Flashcard showing Spanish word'}
+        type="button"
       >
         <div className="flashcard-front">
           <div className="flashcard-content">
@@ -42,18 +48,22 @@ function Flashcard({ card, onAnswer }: FlashcardProps) {
             <h2>{card.english}</h2>
           </div>
         </div>
-      </div>
+      </button>
       {isFlipped && (
-        <div className="answer-buttons">
+        <div className="answer-buttons" role="group" aria-label="Answer options">
           <button
             className="answer-button correct-button"
-            onClick={() => handleAnswer(true)}
+            onClick={handleCorrectAnswer}
+            aria-label="Mark as correct"
+            type="button"
           >
             ✅ Right
           </button>
           <button
             className="answer-button incorrect-button"
-            onClick={() => handleAnswer(false)}
+            onClick={handleIncorrectAnswer}
+            aria-label="Mark as incorrect"
+            type="button"
           >
             ❌ Wrong
           </button>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ROUTES } from '../constants/routes'
 import './HomePage.css'
 
 function HomePage() {
@@ -8,17 +9,17 @@ function HomePage() {
       <p className="welcome-message">
         Welcome! Choose a mode to start learning Spanish vocabulary.
       </p>
-      <div className="navigation-buttons">
-        <Link to="/study" className="nav-button">
+      <nav className="navigation-buttons" aria-label="Main navigation">
+        <Link to={ROUTES.STUDY} className="nav-button">
           📚 Study Mode
         </Link>
-        <Link to="/quiz" className="nav-button">
+        <Link to={ROUTES.QUIZ} className="nav-button">
           ✏️ Quiz Mode
         </Link>
-        <Link to="/stats" className="nav-button">
+        <Link to={ROUTES.STATS} className="nav-button">
           📊 Stats Page
         </Link>
-      </div>
+      </nav>
     </div>
   )
 }
